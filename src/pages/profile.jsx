@@ -6,6 +6,9 @@ const Profile = () => {
     const [user, setUser] = useState({});
     function GetUser() {
         const user = users.find((user) => user.id === id);
+        if(user === undefined || user === null){
+            window.location.href = '/login';
+        }
         console.log(user);
         setUser(user);
     }

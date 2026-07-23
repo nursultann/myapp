@@ -16,14 +16,14 @@ function ProductList() {
       <h1>ProductList</h1>
       {items.length > 0 && 
         <div className="row">
-            {items.map((item) => (
-                <div className="col-4" key={item.id}>
+            {items.map((i) => (
+                <div className="col-4" key={i.id}>
                     <div className="card">
-                        <img src={item.image} className="card-img-top" alt="..." />
+                        <img src={i.image} className="card-img-top" alt="..." />
                         <div className="card-body">
-                            <h5 className="card-title">{item.title}</h5>
-                            <p className="card-text">{item.description}</p>
-                            <a href="#" className="btn btn-primary">Go somewhere</a>
+                            <h5 className="card-title">{i.title}</h5>
+                            <p className="card-text">{i.description}</p>
+                            <a href={'/product/' + i.id} className="btn btn-primary">Go somewhere</a>
                         </div>
                     </div>
                 </div>

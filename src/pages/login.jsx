@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { users } from "../data/users";
 const Login = () => {
     const [email, setEmail] = useState('');
@@ -13,6 +13,14 @@ const Login = () => {
             console.log('error');
         }
     }
+    useEffect(() => {
+        const local = localStorage.getItem('id');
+        const id = JSON.parse(local);
+        const user = users.find((user) => user.id === id);
+        if(user != undefined && user != null){
+            window.location.href = '/profile';
+        }
+    }, []);
     return (
         <div>
             <h1>login</h1>
